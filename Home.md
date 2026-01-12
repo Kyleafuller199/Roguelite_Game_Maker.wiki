@@ -1,4 +1,3 @@
-# Home
 **Owner:** Team CS 462 – Roguelite Game Maker  
 **Last updated:** 2026-01-11  
 **Status:** Draft
