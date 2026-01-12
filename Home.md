@@ -28,8 +28,8 @@ This page will be kept current, with all other documentation linked from here.
 ## Recommended Pages
 
 - [How it Works](How-it-Works)
-- [Meeting Notes & Decisions Log](Meeting-Notes-and-Decisions-Log)
-- [FAQ](FAQ)
+- [Glossary](Glossary)
+- [Release Notes](Release-Notes)
 
 
 
