@@ -1,4 +1,4 @@
-## **Term: ** Meaning
+## Term: Meaning
 
 **Asset:** A user-created game element such as a card, relic, enemy, or event.
 
@@ -8,7 +8,7 @@
 
 **Encounter:** A battle or event that happens during testing and gameplay simulation.
 
-** Node:** A point on the map representing an encounter. Nodes are connected to form branching paths through the game.
+**Node:** A point on the map representing an encounter. Nodes are connected to form branching paths through the game.
 
 **Deck:** The collection of cards available to a player during a run. Includes starting deck and cards acquired during the run.
 
