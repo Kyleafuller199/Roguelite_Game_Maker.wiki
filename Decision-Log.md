@@ -4,7 +4,7 @@ Each entry captures the context, options considered, final decision, and rationa
 ---
 
 ## Decision: Frontend Framework Selection
-**Date:** 2026-01-11  
+**Date:** 2025-xx-xx (I don't remember exact date)  
 **Owner:** Team CS 462 – Roguelite Game Maker  
 
 **Question:**  
