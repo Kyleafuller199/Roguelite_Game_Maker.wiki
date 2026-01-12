@@ -1,0 +1,45 @@
+This page documents the high-level architecture of the Roguelite Game Maker:
+main components, how they communicate, data flow, and key assumptions. More
+detailed design artifacts will be linked as they are finalized.
+
+## Big Picture Architecture
+
+The system is divided into three subsystems:
+1. Frontend UI/UX (React + TailwindCSS)
+2. Backend Game Systems & Deterministic RNG (Django)
+3. Infrastructure & Deployment (hosting + CI/CD)
+
+## Component Responsibilities
+
+### Frontend UI/UX
+- Provides the Create–Test–Play workflow
+- Collects user configuration and displays game state
+- Renders results but does not contain authoritative game logic
+
+### Backend Game Systems & RNG
+- Authoritative gameplay execution happens on the backend
+- Deterministic RNG Manager uses a global seed for reproducibility
+- Separate RNG channels isolate randomness across subsystems (e.g., map gen vs loot)
+- Core systems (combat, deck/card interactions, enemy behavior, state transitions)
+  operate on a central GameState model using a predictable resolution pipeline
+
+### Infrastructure & Deployment
+- Manages environments, deployment process, and operational stability
+- Hosts services and supports release milestones (details refined later)
+
+## Data Flow (Create–Test–Play)
+
+1. User edits/configures game content in the frontend
+2. Frontend sends configuration + seed to backend via API
+3. Backend generates/updates GameState deterministically
+4. Backend returns updated state/events to frontend
+5. Frontend renders state and collects next user action
+6. Loop repeats until completion or reset
+
+## Key Assumptions
+- Backend remains the source of truth for gameplay state and randomness
+- A fixed seed must reproduce outcomes for debugging and fair replay
+- Subsystems remain modular to allow parallel development
+
+## Related Resources
+- [System Design Document (Google Docs)](https://docs.google.com/document/d/1jTSb02YXhQ0teU9HFL84BNUYtAp5648-/edit)
