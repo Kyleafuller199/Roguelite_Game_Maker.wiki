@@ -48,3 +48,21 @@ Radix UI to create UI components without reinventing the wheel.
 
 ---
 
+## Decision: Editor State Architecture (Frontend)
+**Date:** Jan 20th, 2026
+**Owner:** Xavier Ashkar 
+
+**Question:**  
+How will the editor handle so many components on one screen?
+
+**Decision:**  
+Split the editor into states
+* Asset Mode vs. Project Mode
+* Inspector switching state based on the selected entity
+* Character configuration model within Project Mode
+
+**Rationale:**  
+Simplify the frontend UI of the editor screen by splitting separate tasks into separate states, which are used to control content generated onto the page.
+
+---
+
