@@ -37,6 +37,7 @@ Frontend Stack as of Progress Report #1
 * Core: React + Vite
 * Routing: React Router
 * Styling: Tailwind CSS
+* Animations: Framer Motion
 * UI Primitives: Radix UI (when needed)
 
 **Rationale:**  
@@ -44,6 +45,7 @@ React supports modular UI development and integrates well with a component-based
 Vite supports fast iteration with hot reloads for quick implementation.
 React Router is standard for routing between frontend pages.
 Tailwind CSS to simplify project structure and link styling to components.
+Framer Motion to easily convert Figma design to real animated pages
 Radix UI to create UI components without reinventing the wheel.
 
 ---
