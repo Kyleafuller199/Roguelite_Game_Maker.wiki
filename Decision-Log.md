@@ -4,7 +4,7 @@ Each entry captures the context, options considered, final decision, and rationa
 ---
 
 ## Decision: Frontend Framework Selection
-**Date:** 2025-xx-xx (I don't remember exact date)  
+**Date:** xxx xx, 2025 
 **Owner:** Team CS 462 – Roguelite Game Maker  
 
 **Question:**  
@@ -25,4 +25,26 @@ Create–Test–Play workflow.
 
 ---
 
-More decisions will be added as the project grows as a log for previous decisions & rationale.
+## Decision: Frontend Tools
+**Date:** Jan 15th, 2026
+**Owner:** Xavier Ashkar 
+
+**Question:**  
+What is the list of tools that will be used for the frontend UI?
+
+**Decision:**  
+Frontend Stack as of Progress Report #1
+* Core: React + Vite
+* Routing: React Router
+* Styling: Tailwind CSS
+* UI Primitives: Radix UI (when needed)
+
+**Rationale:**  
+React supports modular UI development and integrates well with a component-based architecture.
+Vite supports fast iteration with hot reloads for quick implementation.
+React Router is standard for routing between frontend pages.
+Tailwind CSS to simplify project structure and link styling to components.
+Radix UI to create UI components without reinventing the wheel.
+
+---
+
