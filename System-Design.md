@@ -70,3 +70,4 @@ Characters act as scoped configurations and define:
 
 # Related Resources
 - [System Design Document (Google Docs)](https://docs.google.com/document/d/1jTSb02YXhQ0teU9HFL84BNUYtAp5648-/edit)
+- [Editor Design Document (Google Docs)](https://docs.google.com/document/d/1dK-n8bfvNW_9rh2iCJUGCNgQ6JBHhqhn2WOM-i7WnpA/edit?tab=t.0#heading=h.1hknn7tkjete)
