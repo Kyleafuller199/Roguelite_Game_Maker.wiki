@@ -1,5 +1,5 @@
 **Owner:** Team CS 462 – Roguelite Game Maker  
-**Last updated:** 2026-01-11  
+**Last updated:** Jan 28th, 2028  
 **Status:** Draft
 
 ## Start Here
