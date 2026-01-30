@@ -20,9 +20,19 @@ Sprint 1.
 5. Run development servers
 6. Verify setup using a basic test or demo
 
-## Running the Project
-- Frontend: React development server (details TBD)
-- Backend: Django development server (details TBD)
+## Running the Project (New: Jan. 29)
+### Frontend
+(TBD)
+
+### Backend
+#### Launch the back-end server
+1. Go to the directory by typing 'cd /var/www/roguelite-backend'
+2. Enter Python virtual environment by typing 'source venv/bin/activate'
+3. Run server for development by typing 'python manage.py runserver 0.0.0.0:8000'
+
+#### Close the back-end server
+1. In the console, use CTRL+C to exit.
+2. Type 'deactivate'
 
 ## Project Conventions
 - Clear separation between frontend and backend code
