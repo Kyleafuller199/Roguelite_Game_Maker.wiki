@@ -22,7 +22,11 @@ Sprint 1.
 
 ## Running the Project (New: Jan. 29)
 ### Frontend
-(TBD)
+1. Open a new terminal
+2. Change directory to frontend app with `cd frontend/frontend_app`
+3. Install frontend dependencies with `npm install`
+4. Run development server on local machine with `npm run dev`
+5. Verify setup using a basic test or demo
 
 ### Backend
 #### Launch the back-end server
