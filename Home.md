@@ -1,40 +1,55 @@
 **Owner:** Team CS 462 – Roguelite Game Maker  
-**Last updated:** Jan 28th, 2028  
-**Status:** Draft
+**Last updated:** March 8th, 2026  
+**Status:** Alpha (March 2026)
 
-## Start Here
+# Roguelite Game Maker Wiki
 
-This wiki is the single source of truth for the CS 462 project, Roguelite Game Maker.
-It documents the project goals, design decisions, development process,
-and technical standards. Content will be expanded throughout the term.
+Welcome to the central documentation hub for CS 462 — Team Roguelite Game Maker, Oregon State University.
 
-This page will be kept current, with all other documentation linked from here.
+## What is Roguelite Game Maker?
 
+A web-based creation tool that lets you design, configure, and play-test roguelite-style games without writing code. The tool consists of two parts:
 
+- **Frontend Editor** (React) — create assets and compose projects
+- **Map Viewer** (Python/pygame) — play through your project on a procedurally generated node map
+
+## Current Status — Alpha Demo (March 2026)
+
+The core Create → Configure → Play loop is functional end-to-end.
+
+**Completed:**
+Asset editor (cards, relics, potions, enemies)
+Project editor (pools, characters, acts)
+Run config export (`run_config.json`)
+Interactive map viewer (node map, hallway fights, card hand)
+
+**Up Next:**
+Backend data persistence
+Full game logic in the backend
+User accounts and saved projects
 
 ## Required Pages
 
-- [Project Overview & Goals](Project-Overview-and-Goals)
+- [Project Overview and Goals](Project-Overview-and-Goals)
 - [Team Standards for Development](Team-Standards-for-Development)
-- [Requirements & Scope](Requirements-and-Scope)
+- [Requirements and Scope](Requirements-and-Scope)
 - [System Design](System-Design)
-- [Developer Setup & Project Conventions](Developer-Setup-and-Project-Conventions)
+- [Developer Setup and Project Conventions](Developer-Setup-and-Project-Conventions)
 - [Decision Log](Decision-Log)
-- [Release Plan & Notes](Release-Plan-and-Notes)
-- [Handoff, Reflection, and Future Work](Handoff-Reflection-and-Future-Work)
-
-
+- [Release Plan and Notes](Release-Plan-and-Notes)
+- [Handoff Reflection and Future Work](Handoff-Reflection-and-Future-Work)
 
 ## Recommended Pages
 
 - [How it Works](How-it-Works)
 - [Glossary](Glossary)
 - [Release Notes](Release-Notes)
-
-
+- [Technical Debt](Technical-Debt)
 
 ## Demo Checklist (Definition of Success)
 
-- Core gameplay loop functions end-to-end
-- Users can create and play a game
-- No critical crashes during demo
+- ✅ Core gameplay loop functions end-to-end
+- ✅ Users can create assets and compose a playable game
+- ✅ Run config exports correctly from the editor to the map viewer
+- ✅ Hallway fights load enemies and cards from the exported JSON
+- ✅ No critical crashes during demonstration
