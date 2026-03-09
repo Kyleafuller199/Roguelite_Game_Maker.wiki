@@ -50,6 +50,23 @@ Characters act as scoped configurations and define:
 - Core systems (combat, deck/card interactions, enemy behavior, state transitions)
   operate on a central GameState model using a predictable resolution pipeline
 
+## Backend Game Systems & Persistence
+
+### Current (Alpha)
+The backend currently serves as the **state persistence layer** for the editor:
+- `EditorSnapshot` model stores each browser's editor state as a JSON blob
+- Keyed by a UUID session key stored in the browser's localStorage
+- State auto-saves 1 second after any change via `POST /api/state/`
+- Loads on mount via `GET /api/state/`
+- No authentication required — session keys provide isolation
+
+API endpoints (Alpha):
+- `GET /api/state/?session=<uuid>` — load saved editor state
+- `POST /api/state/?session=<uuid>` — save editor state blob
+- `GET /api/assets/list/?folder=<path>` — list images in asset folder
+- `GET /api/assets/file/?path=<path>` — serve image file
+- `POST /api/start-run/` — write run_config.json + launch local viewer
+
 ## Infrastructure & Deployment
 - Manages environments, deployment process, and operational stability
 - Hosts services and supports release milestones (details refined later)
