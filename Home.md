@@ -28,8 +28,9 @@ Backend data persistence
 Full game logic in the backend
 User accounts and saved projects
 
-## Required Pages
+## Quick Links
 
+**Required Pages:**
 - [Project Overview and Goals](Project-Overview-and-Goals)
 - [Team Standards for Development](Team-Standards-for-Development)
 - [Requirements and Scope](Requirements-and-Scope)
@@ -39,8 +40,7 @@ User accounts and saved projects
 - [Release Plan and Notes](Release-Plan-and-Notes)
 - [Handoff Reflection and Future Work](Handoff-Reflection-and-Future-Work)
 
-## Recommended Pages
-
+**Recommended Pages:**
 - [How it Works](How-it-Works)
 - [Glossary](Glossary)
 - [Release Notes](Release-Notes)
