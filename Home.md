@@ -18,15 +18,17 @@ A web-based creation tool that lets you design, configure, and play-test rogueli
 The core Create → Configure → Play loop is functional end-to-end.
 
 **Completed:**
-Asset editor (cards, relics, potions, enemies)
-Project editor (pools, characters, acts)
-Run config export (`run_config.json`)
-Interactive map viewer (node map, hallway fights, card hand)
+- Asset editor (cards, relics, potions, enemies)
+- Project editor (pools, characters, acts)
+- Run config export (`run_config.json`)
+- Interactive map viewer (node map, hallway fights, card hand)
+- Backend state persistence (session-based, auto-saves to Django DB)
+- Hosted editor accessible at http://216.173.116.115/editor
 
 **Up Next:**
-Backend data persistence
-Full game logic in the backend
-User accounts and saved projects
+- Full game logic in the backend
+- User accounts and saved projects
+- Web-based viewer (replacing local pygame requirement)
 
 ## Quick Links
 
