@@ -32,6 +32,9 @@ The core Create → Configure → Play loop is functional end-to-end.
 
 ## Quick Links
 
+###User Guide###
+* [User Guide](https://github.com/Kyleafuller199/Roguelite_Game_Maker/blob/main/docs/Roguelite_Game_Maker___User_Guide.pdf)
+
 **Required Pages:**
 - [Project Overview and Goals](Project-Overview-and-Goals)
 - [Team Standards for Development](Team-Standards-for-Development)
