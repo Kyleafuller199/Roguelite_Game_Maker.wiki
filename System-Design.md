@@ -4,10 +4,11 @@ detailed design artifacts will be linked as they are finalized.
 
 # Big Picture Architecture
 
-The system is divided into three subsystems:
+The system is divided into four subsystems:
 1. Frontend UI/UX (React + TailwindCSS)
 2. Backend Game Systems & Deterministic RNG (Django)
-3. Infrastructure & Deployment (hosting + CI/CD)
+3. Interactive Viewer Runtime (Python + PyGame)
+4. Infrastructure & Deployment (hosting + CI/CD)
 
 # Component Responsibilities
 
@@ -23,13 +24,15 @@ The frontend editor is designed to support a Create–Test–Play workflow throu
 The editor operated in two primary modes:
 * Asset Mode: Used to define individual game assets (cards, relics, potions, enemies)
 * Project Mode: Used to assemble assets into a playable roguelite project
-The editor mode determines which entities can be selected.
+
+The editor mode determines which entities can be selected.  
 The selected entity determines which inspector sections are rendered.
 
 **Inspector State Design**
 The inspector panel dynamically changes based on:
 * Current editor mode (Asset vs. Project)
 * Selected entity type (card, relic, potion, enemy, character)
+
 Each asset type has a dedicated inspector layout to avoid UI overload and maintain clarity.
 
 **Project Configuration**
@@ -54,6 +57,7 @@ Characters act as scoped configurations and define:
 
 ### Current (Alpha)
 The backend currently serves as the **state persistence layer** for the editor:
+
 - `EditorSnapshot` model stores each browser's editor state as a JSON blob
 - Keyed by a UUID session key stored in the browser's localStorage
 - State auto-saves 1 second after any change via `POST /api/state/`
@@ -65,7 +69,58 @@ API endpoints (Alpha):
 - `POST /api/state/?session=<uuid>` — save editor state blob
 - `GET /api/assets/list/?folder=<path>` — list images in asset folder
 - `GET /api/assets/file/?path=<path>` — serve image file
-- `POST /api/start-run/` — write run_config.json + launch local viewer
+- `POST /api/start-run/` — write `run_config.json` + launch local viewer
+
+## Interactive Viewer Runtime (PyGame)
+
+The Interactive Viewer is a standalone Python application built using **PyGame** that provides a lightweight runtime environment for playtesting projects created in the editor.
+
+When a user presses **Start Run** in the editor, the backend exports a `run_config.json` file containing the full project configuration. The viewer loads this configuration and renders a playable session without requiring any code changes.
+
+The viewer dynamically loads:
+
+- Character configuration and sprite
+- Card definitions and images
+- Enemy definitions
+- Card pools and starting deck
+- Act encounter pools
+- Scene backgrounds and monster sprites
+
+### Viewer Systems
+
+**Map Navigation**
+- Displays a node-based map representing the progression path of a run
+- Nodes represent encounters such as battle, elite, boss, rest, treasure, or event
+- Players can only select nodes connected to their current position
+
+**Scene Rendering**
+- Selecting a node transitions to a scene view
+- Backgrounds are loaded dynamically based on node type
+- Fade transitions provide smooth movement between map and scene states
+
+**Player System**
+- Initializes the player using the character configuration from the run config
+- Builds the player's deck from the starting deck definition
+- Fills the deck from the card pool if needed
+- Manages card drawing and hand state
+
+**Card Rendering**
+- Cards are rendered dynamically based on configuration data
+- Each card displays:
+  - Energy cost
+  - Name
+  - Artwork
+  - Type and rarity
+  - Effect values
+
+Cards can be clicked to simulate being played, allowing designers to verify card assets and behavior.
+
+**Enemy System**
+- Combat nodes load enemy definitions from the run configuration
+- Monster sprites are selected from the asset pool
+- Enemy health values are derived from the enemy configuration
+
+The viewer acts as a **visual playtesting layer**, enabling designers to immediately test projects created in the editor.
 
 ## Infrastructure & Deployment
 - Manages environments, deployment process, and operational stability
@@ -74,16 +129,18 @@ API endpoints (Alpha):
 # Data Flow (Create–Test–Play)
 
 1. User edits/configures game content in the frontend
-2. Frontend sends configuration + seed to backend via API
-3. Backend generates/updates GameState deterministically
-4. Backend returns updated state/events to frontend
-5. Frontend renders state and collects next user action
-6. Loop repeats until completion or reset
+2. Frontend saves configuration to the backend via API
+3. Backend persists editor state and assets
+4. User triggers **Start Run** from the editor
+5. Backend exports `run_config.json` and launches the viewer
+6. Interactive Viewer loads the configuration and renders a playable run
+7. User navigates the map and interacts with cards and encounters
 
 # Key Assumptions
 - Backend remains the source of truth for gameplay state and randomness
 - A fixed seed must reproduce outcomes for debugging and fair replay
 - Subsystems remain modular to allow parallel development
+- The viewer loads project data dynamically from exported configuration files
 
 # Related Resources
 - [System Design Document (Google Docs)](https://docs.google.com/document/d/1jTSb02YXhQ0teU9HFL84BNUYtAp5648-/edit)
