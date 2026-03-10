@@ -16,7 +16,7 @@ To run the full game locally (requires repo clone):
 Roguelite_Game_Maker/
 ├── frontend/frontend_app/     # React editor (Vite)
 ├── backend/                   # Django API + state persistence
-└── roguelite_map_generator/   # Python/pygame map viewer
+└── roguelite_map_generator/   # Python/pygame interactive map viewer
 
 ## Prerequisites
 - Git
@@ -43,11 +43,18 @@ Roguelite_Game_Maker/
 To stop: `CTRL+C` then `deactivate`
 
 ### Map Viewer (pygame)
+
+The map viewer is a standalone **PyGame runtime used for playtesting exported projects**.
+
 1. Export `run_config.json` from the hosted editor (Project → Export button)
 2. Move the file into `roguelite_map_generator/`
 3. `cd roguelite_map_generator`
 4. `pip install pygame`
 5. `python main.py`
+
+The viewer loads the exported configuration and renders a playable run,
+including map navigation, encounter scenes, and card interactions.
+
 ## Project Conventions
 - Clear separation between frontend and backend code
 - Consistent naming conventions across files and directories
