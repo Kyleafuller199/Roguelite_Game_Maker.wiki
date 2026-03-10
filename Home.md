@@ -1,5 +1,5 @@
 **Owner:** Team CS 462 – Roguelite Game Maker  
-**Last updated:** March 8th, 2026  
+**Last updated:** March 9th, 2026  
 **Status:** Alpha (March 2026)
 
 # Roguelite Game Maker Wiki
@@ -11,7 +11,7 @@ Welcome to the central documentation hub for CS 462 — Team Roguelite Game Make
 A web-based creation tool that lets you design, configure, and play-test roguelite-style games without writing code. The tool consists of two parts:
 
 - **Frontend Editor** (React) — create assets and compose projects
-- **Map Viewer** (Python/pygame) — play through your project on a procedurally generated node map
+- **Map Viewer** (Python/pygame) — interactive runtime for navigating node maps, previewing encounters, and testing card play
 
 ## Current Status — Alpha Demo (March 2026)
 
@@ -21,14 +21,14 @@ The core Create → Configure → Play loop is functional end-to-end.
 - Asset editor (cards, relics, potions, enemies)
 - Project editor (pools, characters, acts)
 - Run config export (`run_config.json`)
-- Interactive map viewer (node map, hallway fights, card hand)
+- Interactive PyGame map viewer (node-based map, encounters, and card-hand playtesting)
 - Backend state persistence (session-based, auto-saves to Django DB)
 - Hosted editor accessible at http://216.173.116.115/editor
 
 **Up Next:**
 - Full game logic in the backend
 - User accounts and saved projects
-- Web-based viewer (replacing local pygame requirement)
+- Web-based viewer (to replace the local PyGame runtime)
 
 ## Quick Links
 
