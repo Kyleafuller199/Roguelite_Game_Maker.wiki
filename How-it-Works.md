@@ -7,6 +7,10 @@ configuration data and a seed to the backend. The backend executes all
 authoritative game logic deterministically and returns the updated game state
 to the frontend for rendering.
 
+For playtesting, the backend can export a `run_config.json` file and launch the
+interactive PyGame viewer, which loads the configuration and allows the user to
+navigate the map and preview encounters using the configured assets.
+
 More in-depth "How it Works" once more progress is made.
 
 # API Endpoints (New: Jan. 29)
