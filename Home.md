@@ -41,7 +41,6 @@ The core Create → Configure → Play loop is functional end-to-end.
 - [Decision Log](Decision-Log)
 - [Release Plan and Notes](Release-Plan-and-Notes)
 - [Handoff Reflection and Future Work](Handoff-Reflection-and-Future-Work)
-* [User Guide (PDF)](https://github.com/Kyleafuller199/Roguelite_Game_Maker/wiki/User-Guide)
 
 **Recommended Pages:**
 - [How it Works](How-it-Works)
